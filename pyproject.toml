@@ -30,3 +30,6 @@ build-backend = "hatchling.build"
 
 [tool.uv]
 cache-dir = ".uv-cache"
+
+[tool.hatch.build.targets.wheel]
+packages = ["SongBloom"]
