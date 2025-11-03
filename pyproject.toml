@@ -19,6 +19,7 @@ dependencies = [
   "transformers",
   "einops",
   "spacy",
+  "numpy<2",
   "num2words",
   "descript-audio-codec",
   "vector_quantize_pytorch",
