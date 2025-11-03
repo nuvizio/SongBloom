@@ -2,3 +2,5 @@
 output
 cache
 third_party
+.venv/
+.uv-cache/

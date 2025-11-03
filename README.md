@@ -44,14 +44,20 @@ Experimental results demonstrate that SongBloom outperforms existing methods acr
 
 ### Prepare Environments
 
-```bash
-conda create -n SongBloom python==3.8.12
-conda activate SongBloom
+We now manage dependencies with [uv](https://github.com/astral-sh/uv), targeting Python 3.10.
 
-# yum install libsndfile
-# pip install torch==2.2.0 torchaudio==2.2.0 --index-url https://download.pytorch.org/whl/cu118 # For different CUDA version
-pip install -r requirements.txt
+```bash
+# optional if you already have a Python 3.10 interpreter installed
+uv python install 3.10
+
+# create a local virtual environment and install dependencies
+uv sync
+
+# activate the environment (optional, uv run can also be used)
+source .venv/bin/activate
 ```
+
+`uv sync` reads `pyproject.toml`/`uv.lock`, ensures Python 3.10 is used, installs the pinned dependencies, and keeps the local `.venv/` in sync. If you need GPU-specific wheels for PyTorch, adjust the `uv sync` invocation with `--extra-index-url` just as you would with pip.
 
 ### Data Preparation
 
@@ -76,11 +82,11 @@ For details on lyric formatting, see [docs/lyric_format.md](docs/lyric_format.md
 ```bash
 source set_env.sh
 
-python3 infer.py --input-jsonl example/test.jsonl
+uv run python infer.py --input-jsonl example/test.jsonl
 
 
 # For GPUs with low VRAM like RTX4090, you should set the dtype as bfloat16
-python3 infer.py --input-jsonl example/test.jsonl --dtype bfloat16
+uv run python infer.py --input-jsonl example/test.jsonl --dtype bfloat16
 
 # SongBloom also supports flash-attn (optional). To enable it, please install flash-attn (v2.6.3 is used during training) manually and set os.environ['DISABLE_FLASH_ATTN'] = "0" in infer.py:8
 ```
